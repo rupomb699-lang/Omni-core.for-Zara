@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CYBER CORE // SIMULATION</title>
+
+<style>
+body {
+  margin:0;
+  background:black;
+  color:#00fff0;
+  font-family:monospace;
+  overflow:hidden;
+}
+
+/* NEON GRID */
+body::before {
+  content:"";
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:
+    linear-gradient(rgba(0,255,240,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,240,0.05) 1px, transparent 1px);
+  background-size:50px 50px;
+  animation:move 6s linear infinite;
+  z-index:-2;
+}
+
+@keyframes move {
+  0% {transform:translateY(0);}
+  100% {transform:translateY(50px);}
+}
+
+/* GLOW CORE */
+.core {
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:radial-gradient(circle, #00fff0 0%, transparent 70%);
+  animation:pulse 1.8s infinite;
+  z-index:-1;
+}
+
+@keyframes pulse {
+  0% {transform:translate(-50%,-50%) scale(1);}
+  50% {transform:translate(-50%,-50%) scale(1.5);}
+  100% {transform:translate(-50%,-50%) scale(1);}
+}
+
+/* UI */
+#ui {
+  text-align:center;
+  margin-top:90px;
+}
+
+#title {
+  font-size:30px;
+  letter-spacing:4px;
+}
+
+#log {
+  margin-top:40px;
+  font-size:18px;
+  height:50px;
+}
+
+#bar {
+  width:340px;
+  height:18px;
+  border:1px solid #00fff0;
+  margin:40px auto;
+}
+
+#fill {
+  height:100%;
+  width:0%;
+  background:#00fff0;
+}
+
+#ai {
+  margin-top:40px;
+  font-size:22px;
+  height:40px;
+}
+
+.glitch {
+  animation:glitch 0.15s infinite;
+}
+
+@keyframes glitch {
+  0% {transform:translate(0);}
+  25% {transform:translate(2px,-2px);}
+  50% {transform:translate(-2px,2px);}
+  75% {transform:translate(2px,2px);}
+  100% {transform:translate(0);}
+}
+
+#final {
+  margin-top:50px;
+  font-size:22px;
+  color:#ff3df2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="core"></div>
+
+<div id="ui">
+  <div id="title">⚡ CYBER CORE SIMULATION ENGINE ⚡</div>
+
+  <div id="log">Booting neural interface...</div>
+
+  <div id="bar"><div id="fill"></div></div>
+
+  <div id="ai"></div>
+
+  <div id="final"></div>
+</div>
+
+<script>
+
+// VOICE ENGINE
+function speak(text){
+  let s = new SpeechSynthesisUtterance(text);
+  s.rate = 0.95;
+  s.pitch = 0.75;
+  speechSynthesis.speak(s);
+}
+
+// TYPE EFFECT
+function type(text, el, cb){
+  let i = 0;
+  el.innerHTML = "";
+  function run(){
+    if(i < text.length){
+      el.innerHTML += text[i];
+      i++;
+      setTimeout(run,35);
+    } else if(cb) cb();
+  }
+  run();
+}
+
+// SYSTEM LOGS (SAFE SIMULATION)
+let logs = [
+"Initializing cyber simulation engine...",
+"Loading virtual environment...",
+"Generating avatar profile: ZARA",
+"Rendering digital personality matrix...",
+"Calibrating emotion system...",
+"Simulation stability: HIGH",
+"Finalizing cinematic world..."
+];
+
+let i = 0;
+let log = document.getElementById("log");
+let ai = document.getElementById("ai");
+let final = document.getElementById("final");
+
+// voice start
+setTimeout(()=>speak("Cyber core simulation starting"),1000);
+
+// log updates
+setInterval(()=>{
+  if(i < logs.length){
+    log.innerHTML = logs[i];
+    speak(logs[i]);
+    i++;
+  }
+},2000);
+
+// progress bar
+let fill = document.getElementById("fill");
+let p = 0;
+
+let load = setInterval(()=>{
+  p += Math.random()*12;
+  if(p > 100) p = 100;
+
+  fill.style.width = p + "%";
+
+  if(p === 100){
+    clearInterval(load);
+    finale();
+  }
+},250);
+
+// FINAL SCENE
+function finale(){
+
+  document.getElementById("title").classList.add("glitch");
+
+  type("AI WORLD ONLINE...", ai, ()=>{
+    speak("AI world online");
+
+    setTimeout(()=>{
+      type("SIMULATION USER: ZARA", ai, ()=>{
+        speak("User Zara");
+
+        setTimeout(()=>{
+          type("LOADING EXPERIENCE MODE: CINEMATIC 😏", ai, ()=>{
+            speak("Cinematic mode");
+
+            setTimeout(()=>{
+              type("SYSTEM MESSAGE: THIS IS NOT REAL 😄", final, ()=>{
+                speak("This is not real");
+
+                setTimeout(()=>{
+                  type("💖 YOU JUST GOT PRANKED BY RUPOM 💖", final);
+                  speak("You got pranked");
+                },1500);
+
+              });
+            },1500);
+
+          });
+        },1500);
+
+      });
+    },1500);
+
+  });
+}
+
+</script>
+
+</body>
+</html>
